@@ -1,0 +1,65 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Tree connector lines */
+.tree-children {
+  position: relative;
+  padding-left: 20px;
+}
+
+.tree-children::before {
+  content: '';
+  position: absolute;
+  left: 10px;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background-color: #d1d5db;
+}
+
+.tree-children > .tree-node:last-child > .tree-children::before {
+  display: none;
+}
+
+.tree-node {
+  position: relative;
+}
+
+.tree-node-row {
+  position: relative;
+}
+
+.tree-children > .tree-node > .tree-node-row::before {
+  content: '';
+  position: absolute;
+  left: -10px;
+  top: 50%;
+  width: 10px;
+  height: 1px;
+  background-color: #d1d5db;
+}
+
+/* Mask vertical line at last child */
+.tree-children > .tree-node:last-child::after {
+  content: '';
+  position: absolute;
+  left: -10px;
+  top: 50%;
+  bottom: 0;
+  width: 1px;
+  background-color: white;
+}
+
+/* Dark mode tree connector colors */
+.dark .tree-children::before {
+  background-color: #4b5563;
+}
+
+.dark .tree-children > .tree-node > .tree-node-row::before {
+  background-color: #4b5563;
+}
+
+.dark .tree-children > .tree-node:last-child::after {
+  background-color: #111827;
+}
